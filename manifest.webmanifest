@@ -1,0 +1,52 @@
+{
+ "name": "Tsiaro",
+ "short_name": "Tsiaro",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "window-controls-overlay",
+  "standalone"
+ ],
+ "background_color": "#16201F",
+ "theme_color": "#16201F",
+ "lang": "fr",
+ "description": "Agenda, argent, focus et notes. Marche sans internet.",
+ "icons": [
+  {
+   "src": "web/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "web/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "web/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Agenda",
+   "url": "./#open=day"
+  },
+  {
+   "name": "Dépense",
+   "url": "./#open=expense"
+  },
+  {
+   "name": "Focus",
+   "url": "./#open=focus"
+  },
+  {
+   "name": "Note",
+   "url": "./#open=notes"
+  }
+ ]
+}
