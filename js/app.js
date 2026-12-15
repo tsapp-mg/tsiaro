@@ -3,12 +3,12 @@
   'use strict';
 
   var N = window.TsiaroNative || null; // Android bridge (absent in a normal browser)
-  var VERSION = '2.0.1';
+  var VERSION = '2.0.6';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var view = $('#view');
 
   /* ---------- helpers ---------- */
-  var ICONS = {"calendar": "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4", "clock": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2", "alarm": "M12 5a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 9v4l2.5 1.5M3 5l3-2.5M21 5l-3-2.5", "bell": "M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9M10.3 20.5a2 2 0 0 0 3.4 0", "belloff": "M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9M10.3 20.5a2 2 0 0 0 3.4 0M3 3l18 18", "book": "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5", "trash": "M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6", "download": "M12 3v12M7 10l5 5l5-5M5 21h14", "upload": "M12 21V9M7 14l5-5l5 5M5 3h14", "search": "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM21 21l-5-5", "alert": "M12 3L2 20h20zM12 10v4M12 17h.01", "check": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8 12l3 3l5-6", "checksq": "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 12l3 3l5-6", "file": "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5", "box": "M21 8l-9-5l-9 5v8l9 5l9-5zM3 8l9 5l9-5M12 13v8", "utensils": "M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-2.2 2-2.2 7 0 9v9", "pill": "M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 10l7 7", "spoon": "M12 3c-2.5 0-4 2.2-4 4.5S9.5 12 12 12s4-2.2 4-4.5S14.5 3 12 3zM12 12v9", "syringe": "M18 2l4 4M17 7l3-3M19 9L9 19l-4 1l1-4L16 6zM9 13l2 2M12 10l2 2", "drop": "M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z", "tube": "M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3zM7 12h10", "wind": "M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7", "car": "M5 17h14v-5l-2-5H7l-2 5zM5 12h14M7.5 17v2M16.5 17v2M8 14.5h.01M16 14.5h.01", "home": "M3 11l9-7l9 7M5 10v10h14V10M10 20v-6h4v6", "users": "M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6", "usercheck": "M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 11l2 2l4-4", "briefcase": "M4 7h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18", "phone": "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2", "dumbbell": "M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12", "star": "M12 3l2.8 5.7l6.2.9l-4.5 4.4l1 6.2L12 17.3l-5.5 2.9l1-6.2L3 9.6l6.2-.9z", "receipt": "M6 2h12v20l-3-2l-3 2l-3-2l-3 2zM9 7h6M9 11h6M9 15h4", "bank": "M3 21h18M4 10h16M12 3l9 5H3zM6 10v8M10 10v8M14 10v8M18 10v8", "dot": "M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4z", "cash": "M3 6h18v12H3zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM6.5 9v.01M17.5 15v.01", "cart": "M3 4h2l2.4 11h11l2-8H6.3M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01", "gift": "M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5", "wallet": "M4 6h15a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6zM3 6l12-3v3M16 12h4v4h-4a2 2 0 0 1 0-4z", "target": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z", "chart": "M3 3v18h18M7 15l4-5l3 3l5-7", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "save": "M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 3v6h8V3M7 21v-7h10v7", "hourglass": "M6.5 3h11M6.5 21h11M8 3v3.2a4 4 0 0 0 1.6 3.2L12 12l2.4-2.6A4 4 0 0 0 16 6.2V3M8 21v-3.2a4 4 0 0 1 1.6-3.2L12 12l2.4 2.6A4 4 0 0 1 16 17.8V21", "stopwatch": "M12 6a7.5 7.5 0 1 0 0.01 0zM12 9.5v4l2.5 1.5M10 2.5h4M12 2.5v3.5M18.2 5.8l1.4-1.4", "edit": "M4 20h4L19 9l-4-4L4 16zM14 6l4 4", "flag": "M5 21V4M5 4h11l-2 4l2 4H5", "card": "M5 6h14a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H5a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 5 6zM2.5 10.5h19M6 15h4", "swap": "M7 4L3 8l4 4M3 8h14M17 12l4 4l-4 4M21 16H7", "gear": "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1", "layers": "M12 3l9 5l-9 5l-9-5zM3 13l9 5l9-5", "chev": "M6 9l6 6l6-6", "x": "M6 6l12 12M18 6L6 18", "pen": "M3 21l3.5-1L19 7.5a2.1 2.1 0 0 0-3-3L3.5 17zM14 6l4 4", "plus": "M12 5v14M5 12h14", "back": "M15 6l-6 6l6 6", "word": "M4 4h16v16H4zM7 8l2 8l3-6l3 6l2-8", "undo": "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3", "redo": "M15 14l5-5l-5-5M20 9H9a5 5 0 0 0 0 10h3", "image": "M4 5h16v14H4zM4 15l5-5l4 4l3-3l4 4", "marker": "M9 15l-4 4h6l2-2M9 15l6-10l4 3l-6 10zM9 15l4 3", "highlighter": "M4 20h8M7 16l9-12l4 3l-9 12H7z", "eraser": "M7 20h12M4 15l9-9l6 6l-8 8H8z", "shapeline": "M5 19L19 5", "shaperect": "M5 5h14v14H5z", "shapecircle": "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16z", "type": "M5 6V4h14v2M12 4v16M9 20h6", "hand": "M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L3 15a1.5 1.5 0 0 1 2.4-1.8L8 16", "note": "M5 3h10l4 4v14H5zM8 10h8M8 14h8M8 18h5", "columns": "M4 4h16v16H4zM13 4v16", "pin": "M12 16v6M8 3h8l-1 6l3 4H6l3-4z", "menu": "M4 6h16M4 12h16M4 18h16", "folder": "M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z", "list": "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01", "expand": "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", "lock": "M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 11V8a4 4 0 0 1 8 0v3", "sync": "M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4", "cloud": "M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z", "unlock": "M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 11V8a4 4 0 0 1 7.8-1.2"};
+  var ICONS = {"calendar": "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4", "clock": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2", "alarm": "M12 5a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 9v4l2.5 1.5M3 5l3-2.5M21 5l-3-2.5", "bell": "M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9M10.3 20.5a2 2 0 0 0 3.4 0", "belloff": "M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9M10.3 20.5a2 2 0 0 0 3.4 0M3 3l18 18", "book": "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5", "trash": "M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6", "download": "M12 3v12M7 10l5 5l5-5M5 21h14", "upload": "M12 21V9M7 14l5-5l5 5M5 3h14", "search": "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM21 21l-5-5", "alert": "M12 3L2 20h20zM12 10v4M12 17h.01", "check": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8 12l3 3l5-6", "checksq": "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 12l3 3l5-6", "file": "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5", "box": "M21 8l-9-5l-9 5v8l9 5l9-5zM3 8l9 5l9-5M12 13v8", "utensils": "M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-2.2 2-2.2 7 0 9v9", "pill": "M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 10l7 7", "spoon": "M12 3c-2.5 0-4 2.2-4 4.5S9.5 12 12 12s4-2.2 4-4.5S14.5 3 12 3zM12 12v9", "syringe": "M18 2l4 4M17 7l3-3M19 9L9 19l-4 1l1-4L16 6zM9 13l2 2M12 10l2 2", "drop": "M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z", "tube": "M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3zM7 12h10", "wind": "M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7", "car": "M5 17h14v-5l-2-5H7l-2 5zM5 12h14M7.5 17v2M16.5 17v2M8 14.5h.01M16 14.5h.01", "home": "M3 11l9-7l9 7M5 10v10h14V10M10 20v-6h4v6", "users": "M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6", "usercheck": "M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 11l2 2l4-4", "briefcase": "M4 7h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18", "phone": "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2", "dumbbell": "M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12", "star": "M12 3l2.8 5.7l6.2.9l-4.5 4.4l1 6.2L12 17.3l-5.5 2.9l1-6.2L3 9.6l6.2-.9z", "receipt": "M6 2h12v20l-3-2l-3 2l-3-2l-3 2zM9 7h6M9 11h6M9 15h4", "bank": "M3 21h18M4 10h16M12 3l9 5H3zM6 10v8M10 10v8M14 10v8M18 10v8", "dot": "M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4z", "cash": "M3 6h18v12H3zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM6.5 9v.01M17.5 15v.01", "cart": "M3 4h2l2.4 11h11l2-8H6.3M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01", "gift": "M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5", "wallet": "M4 6h15a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6zM3 6l12-3v3M16 12h4v4h-4a2 2 0 0 1 0-4z", "target": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z", "chart": "M3 3v18h18M7 15l4-5l3 3l5-7", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "save": "M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 3v6h8V3M7 21v-7h10v7", "hourglass": "M6.5 3h11M6.5 21h11M8 3v3.2a4 4 0 0 0 1.6 3.2L12 12l2.4-2.6A4 4 0 0 0 16 6.2V3M8 21v-3.2a4 4 0 0 1 1.6-3.2L12 12l2.4 2.6A4 4 0 0 1 16 17.8V21", "stopwatch": "M12 6a7.5 7.5 0 1 0 0.01 0zM12 9.5v4l2.5 1.5M10 2.5h4M12 2.5v3.5M18.2 5.8l1.4-1.4", "edit": "M4 20h4L19 9l-4-4L4 16zM14 6l4 4", "flag": "M5 21V4M5 4h11l-2 4l2 4H5", "card": "M5 6h14a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H5a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 5 6zM2.5 10.5h19M6 15h4", "swap": "M7 4L3 8l4 4M3 8h14M17 12l4 4l-4 4M21 16H7", "gear": "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1", "layers": "M12 3l9 5l-9 5l-9-5zM3 13l9 5l9-5", "chev": "M6 9l6 6l6-6", "x": "M6 6l12 12M18 6L6 18", "pen": "M3 21l3.5-1L19 7.5a2.1 2.1 0 0 0-3-3L3.5 17zM14 6l4 4", "plus": "M12 5v14M5 12h14", "back": "M15 6l-6 6l6 6", "word": "M4 4h16v16H4zM7 8l2 8l3-6l3 6l2-8", "undo": "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3", "redo": "M15 14l5-5l-5-5M20 9H9a5 5 0 0 0 0 10h3", "image": "M4 5h16v14H4zM4 15l5-5l4 4l3-3l4 4", "marker": "M9 15l-4 4h6l2-2M9 15l6-10l4 3l-6 10zM9 15l4 3", "highlighter": "M4 20h8M7 16l9-12l4 3l-9 12H7z", "eraser": "M7 20h12M4 15l9-9l6 6l-8 8H8z", "shapeline": "M5 19L19 5", "shaperect": "M5 5h14v14H5z", "shapecircle": "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16z", "shapetri": "M12 4.5L21 19.5H3z", "lasso": "M12 4c5 0 9 2.5 9 5.5S17 15 12 15S3 12.5 3 9.5S7 4 12 4zM6 13.5c-1 1.5-.5 3.5 1.5 4M7.5 17.5l-1 3", "copy": "M9 9h11v11H9zM5 15H4V4h11v1", "user": "M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM4 21v-1a7 7 0 0 1 14 0v1", "chat": "M4 20l1.4-4.2A8 8 0 1 1 8.6 19z", "sms": "M4 5h16v11H9l-5 4z", "type": "M5 6V4h14v2M12 4v16M9 20h6", "hand": "M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L3 15a1.5 1.5 0 0 1 2.4-1.8L8 16", "note": "M5 3h10l4 4v14H5zM8 10h8M8 14h8M8 18h5", "columns": "M4 4h16v16H4zM13 4v16", "pin": "M12 16v6M8 3h8l-1 6l3 4H6l3-4z", "menu": "M4 6h16M4 12h16M4 18h16", "folder": "M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z", "list": "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01", "expand": "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", "lock": "M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 11V8a4 4 0 0 1 8 0v3", "sync": "M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4", "cloud": "M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z", "unlock": "M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 11V8a4 4 0 0 1 7.8-1.2"};
   /** Inline vector icon (stroke, follows the text colour). */
   function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICONS[n] || ICONS.dot) + '"/></svg>'; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -77,6 +77,7 @@
   var REMINDERS = [[null, 'Pas de rappel'], [0, "À l'heure"], [5, '5 min avant'], [10, '10 min avant'], [15, '15 min avant'], [30, '30 min avant'], [60, '1 h avant']];
 
   /* ---------- state ---------- */
+  var HINTS = true;
   var S = {
     tab: 'day', date: today(), calMonth: monthKey(today()), calSel: today(),
     moneyMode: 'week', weekStart: mondayOf(today()), month: monthKey(today()),
@@ -191,7 +192,7 @@
     var fn = { day: renderDay, calendar: renderCalendar, money: renderMoney, focus: renderFocus, routines: renderRoutines, notes: renderNotes }[S.tab];
     view.innerHTML = (AGENDA[S.tab] ? agendaSeg() : '') + fn();
     if (S.tab === 'notes') bindNotes();
-    var fb = document.getElementById('fabn'); if (fb) fb.classList.toggle('hidden', S.tab === 'notes');
+    var fb = document.getElementById('fabn'); if (fb) fb.classList.toggle('hidden', S.tab === 'notes' || S.tab === 'money');
     if (S.tab === 'day') afterDay();
     if (S.tab === 'focus') tickFocus();
   }
@@ -489,7 +490,7 @@
   function txRow(t) {
     var c = catOf(t.cat);
     return '<div class="list-item" data-action="tx-open" data-id="' + t.id + '"><div class="badge">' + c.e + '</div>' +
-      '<div class="grow"><div class="t">' + h(t.label || c.l) + noteBadge('tx', t.id) + (t.parts && t.parts.length > 1 ? ' <span class="pill sm">' + ic('layers') + ' ×' + t.parts.length + '</span>' : '') + '</div><div class="small muted">' + h([c.l, t.time, accName(t.account)].filter(Boolean).join(' · ')) + '</div></div>' +
+      '<div class="grow"><div class="t">' + h(t.label || c.l) + noteBadge('tx', t.id) + (t.parts && t.parts.length > 1 ? ' <span class="pill sm">' + ic('layers') + ' ×' + t.parts.length + '</span>' : '') + '</div><div class="small muted">' + h([c.l, t.time, accName(t.account), t.contact && (t.contact.name || t.contact.phone) ? (t.type === 'in' ? '← ' : '→ ') + (t.contact.name || t.contact.phone) : ''].filter(Boolean).join(' · ')) + '</div></div>' +
       '<div class="amount ' + (t.type === 'in' ? 'in' : 'out') + '">' + signed(t.amount, t.type) + '</div>' + arrowBtn('tx', t.id) + '</div>';
   }
 
@@ -511,6 +512,7 @@
       '<div class="field"><label>Catégorie</label><div class="chips" id="x-cats"></div></div>' +
       (accounts().length ? '<div class="field"><label>' + tr('Compte') + '</label><div class="chips" id="x-acc"></div></div>' : '') +
       '<div class="field"><label>Libellé</label><input class="input" id="x-label" placeholder="Ex. légumes, taxi…" value="' + h(t.label) + '" maxlength="80"></div>' +
+      contactFieldHtml() +
       '<div class="grid2"><div class="field"><label>Date</label><input class="input" type="date" id="x-date" value="' + t.date + '"></div>' +
       '<div class="field"><label>Heure</label><input class="input" type="time" id="x-time" value="' + (t.time || '') + '"></div></div>' +
       '<div class="field"><label>Lier à une tâche (facultatif)</label><select class="input" id="x-task"></select><div class="small muted" id="x-taskhint" style="margin-top:6px">' + tr('Le montant s’affiche alors dans la tâche (ex. ciment pour « Chantier »). On ne voit que les tâches du jour choisi.') + '</div></div>' +
@@ -562,6 +564,10 @@
         };
       }
       drawCats(); drawTasks(); drawAcc(); drawCumul();
+      mountContactField(g('.ctbox'), function () { return t.contact; }, function (c) { t.contact = c; }, {
+        label: function () { return t.type === 'in' ? 'Remercier' : 'Demander'; },
+        text: function () { return txMessage(Object.assign({}, t, { amount: parseAmt(g('#x-amount').value) || t.amount, label: g('#x-label').value.trim(), date: g('#x-date').value || t.date })); }
+      });
       if (!id) setTimeout(function () { g('#x-amount').focus(); }, 250);
 
       g('#x-type').onclick = function (e) {
@@ -585,6 +591,7 @@
         t.date = g('#x-date').value || S.date;
         t.time = g('#x-time').value;
         t.taskId = g('#x-task').value || null;
+        if (!t.contact) t.contact = null;
         if (t.account) DB.setSettings({ lastAccount: t.account });
         DB.put('transactions', t);
         closeSheet();
@@ -678,11 +685,11 @@
     var r = rates();
     if (!ratesAsked && (!r || Date.now() - (r.fetched || 0) > 6 * 3600000)) { ratesAsked = true; setTimeout(function () { refreshRates(false); }, 50); }
     var when = r ? I18N.date(new Date(r.updated || r.fetched), { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-    return '<div class="card" data-action="rates-open" style="padding:12px 16px"><div class="row between"><h3 style="margin:0">Cours du jour</h3>' +
-      '<button class="link" data-action="rates-refresh">Actualiser</button></div>' +
-      (r ? '<div class="row" style="gap:18px;margin-top:8px;font-weight:800;font-size:16px;flex-wrap:wrap"><span>1 € = ' + fmtRate(arPer('eur', r)) + ' Ar</span><span>1 $ = ' + fmtRate(arPer('usd', r)) + ' Ar</span>' + (r.cad ? '<span>1 CA$ = ' + fmtRate(arPer('cad', r)) + ' Ar</span>' : '') + '</div>' +
-        '<div class="small muted" style="margin-top:4px">' + h('Mis à jour le ' + when) + ' · <span>Touche pour convertir</span></div>'
-        : '<div class="small muted" style="margin-top:6px">Jamais téléchargé. Connecte-toi puis touche Actualiser.</div>') + '</div>';
+    // 2.0.6: one line, always visible; tap = converter, round arrow = refresh
+    return '<div class="card rate1" data-action="rates-open">' + ic('swap') +
+      (r ? '<span class="grow rl"><b>1 € = ' + fmtRate(arPer('eur', r)) + '</b><b>1 $ = ' + fmtRate(arPer('usd', r)) + '</b>' + (r.cad ? '<b>1 CA$ = ' + fmtRate(arPer('cad', r)) + '</b>' : '') + '<i>Ar · ' + h(when) + '</i></span>'
+        : '<span class="grow small muted">' + tr('Cours du jour : pas encore téléchargé') + '</span>') +
+      '<button class="round sm" data-action="rates-refresh" aria-label="' + tr('Actualiser') + '">' + ic('sync') + '</button></div>';
   }
   function openConverter() {
     var r = rates();
@@ -736,7 +743,7 @@
   }
   function catCard(list) {
     if (!list.length) return '';
-    return '<div class="section-title"><h2>Par catégorie</h2><span class="small muted">Touche une catégorie</span></div>' +
+    return '<div class="section-title"><h2>Par catégorie</h2>' + (HINTS ? '<span class="small muted">Touche une catégorie</span>' : '') + '</div>' +
       '<div class="cols2">' + catCol(list, 'in') + catCol(list, 'out') + '</div>';
   }
 
@@ -762,7 +769,8 @@
       '<div class="enum">' + list.map(function (t, i) {
         return '<div class="enum-row" data-fa="tx" data-id="' + t.id + '"><span class="enum-n">' + (i + 1) + '.</span>' +
           '<div class="grow"><div class="t">' + h(t.label || c.l) + '</div><div class="small muted">' + fr(t.date, { weekday: 'short', day: 'numeric', month: 'short' }) + (t.time ? ' · ' + t.time : '') + '</div></div>' +
-          '<b class="amount ' + (type === 'in' ? 'in' : 'out') + '">' + fmtN(t.amount) + '</b>' +
+ '<b class="amount ' + (type === 'in' ? 'in' : 'out') + '">' + fmtN(t.amount) + '</b>' +
+          (!webNoCt() && t.contact && t.contact.phone ? '<button class="round sm enum-act" data-fa="ask" data-id="' + t.id + '" aria-label="' + tr(type === 'in' ? 'Remercier' : 'Demander') + '">' + ic('chat') + '</button>' : '') +
           '<button class="round sm enum-act" data-fa="tx" data-id="' + t.id + '" aria-label="' + tr('Modifier') + '">' + ic('edit') + '</button>' +
           '<button class="round sm enum-act del" data-fa="del" data-id="' + t.id + '" aria-label="' + tr('Supprimer') + '">' + ic('trash') + '</button></div>';
       }).join('') + '</div>' +
@@ -774,6 +782,7 @@
         var b = e.target.closest('[data-fa]'); if (!b) return;
         var fa = b.getAttribute('data-fa'), tid = b.getAttribute('data-id');
         if (fa === 'close') closeSheet();
+        else if (fa === 'ask') { var tx0 = DB.get('transactions', tid); if (tx0 && tx0.contact) contactMsgMenu(b, tx0.contact, txMessage(tx0)); }
         else if (fa === 'del') {
           if (!confirm(tr('Supprimer cette opération ?'))) return;
           DB.remove('transactions', tid); closeSheet(); toast('Opération supprimée');
@@ -854,7 +863,7 @@
     });
     var none = { in: 0, out: 0 };
     list.forEach(function (t) { if (!t.account || !DB.get('accounts', t.account) || DB.get('accounts', t.account).deleted) none[t.type === 'in' ? 'in' : 'out'] += +t.amount; });
-    var o = '<div class="section-title"><h2>' + tr('Par compte') + '</h2><span class="small muted">' + tr('Touche un compte') + '</span></div><div class="card" style="padding:4px 14px">';
+    var o = '<div class="section-title"><h2>' + tr('Par compte') + '</h2>' + (HINTS ? '<span class="small muted">' + tr('Touche un compte') + '</span>' : '') + '</div><div class="card" style="padding:4px 14px">';
     o += rows.map(function (r) {
       var bal = accBalance(r.a);
       return '<div class="list-item"><div class="badge">' + accIcon(r.a) + '</div>' +
@@ -1927,6 +1936,14 @@
       case 'loan-new': openLoan(null); break;
       case 'loan-open': loanDetail(id); break;
       case 'loan-pay': e.stopPropagation(); payLoan(id); break;
+      case 'fx-toggle': S.fxOpen = !S.fxOpen; render(); break;
+      case 'loan-paymm': e.stopPropagation(); (function () { var l = DB.get('loans', id); if (l && l.contact) payMenu(el, l.contact, loanState(l).M); })(); break;
+      case 'loan-msg': e.stopPropagation(); (function () {
+        var l = DB.get('loans', id); if (!l || !l.contact) return; var s = loanState(l);
+        var txt = tr('Bonjour') + (firstName(l.contact) ? ' ' + firstName(l.contact) : '') + ', ' + (s.done ? tr('le prêt') + ' « ' + l.name + ' » ' + tr('est entièrement remboursé. Merci !')
+          : tr('la mensualité de') + ' ' + plainMoney(s.M) + ' (' + l.name + ') ' + tr('est prévue le') + ' ' + fr(s.next, { day: 'numeric', month: 'long' }) + '.');
+        contactMsgMenu(el, l.contact, txt);
+      })(); break;
       case 'sim-loan': simLoan(); break;
       case 'sim-save': simSave(); break;
       case 'guide': openGuide(); break;
@@ -2592,14 +2609,16 @@
   function fixedCard() {
     var due = fixedDue().filter(function (x) { return x.f.mode !== 'auto'; });
     if (!due.length) return '';
-    return '<div class="card fxcard"><div class="row between" style="align-items:center"><b>' + ic('calendar') + ' ' + tr('Opérations fixes à confirmer') + '</b>' +
+    // 2.0.6: one line; tap to open the list
+    if (!S.fxOpen) return '<button class="card fxline1" data-action="fx-toggle">' + ic('calendar') + '<span class="grow">' + due.length + ' ' + tr(due.length > 1 ? 'opérations fixes à confirmer' : 'opération fixe à confirmer') + '</span>' + ic('chev') + '</button>';
+    return '<div class="card fxcard"><button class="fxclose" data-action="fx-toggle" aria-label="' + tr('Fermer') + '">' + ic('chev') + '</button><div class="row between" style="align-items:center"><b>' + ic('calendar') + ' ' + tr('Opérations fixes à confirmer') + '</b>' +
       (due.length > 1 ? '<button class="btn primary sm" data-action="fx-all">' + tr('Tout confirmer') + '</button>' : '') + '</div>' +
       due.map(function (x) {
         return '<div class="fxrow"><div class="grow"><div style="font-weight:700">' + h(x.f.name) + '</div><div class="small muted">' + fr(x.date, { day: 'numeric', month: 'short' }) + ' · ' + h(accName(x.f.account) || '') + '</div></div>' +
           '<button class="fxamt ' + (x.f.type === 'in' ? 'in' : 'out') + '" data-action="fx-amt" data-id="' + x.f.id + '" data-m="' + x.mk + '">' + (x.f.type === 'in' ? '+' : '−') + fmtN(x.f.amount) + '</button>' +
           '<button class="round sm ok" data-action="fx-ok" data-id="' + x.f.id + '" data-m="' + x.mk + '" aria-label="' + tr('Confirmer') + '">' + ic('check') + '</button>' +
           '<button class="round sm" data-action="fx-skip" data-id="' + x.f.id + '" data-m="' + x.mk + '" aria-label="' + tr('Passer') + '">' + ic('x') + '</button></div>';
-      }).join('') + '<div class="small muted" style="margin-top:6px">' + tr('Touche le montant s’il a changé ce mois-ci.') + '</div></div>';
+      }).join('') + (HINTS ? '<div class="small muted" style="margin-top:6px">' + tr('Touche le montant s’il a changé ce mois-ci.') + '</div>' : '') + '</div>';
   }
   function fixedSection() {
     var list = fixedList(), o = '<div class="section-title"><h2>' + tr('Opérations fixes') + '</h2></div>';
@@ -2950,7 +2969,7 @@
     S.chartPts = pts;
     var last = pts[n - 1];
     return '<div class="card chart-card"><div class="row between" style="align-items:baseline"><h3 style="margin:0">' + title + '</h3><b class="' + (last.bal < 0 ? 'out' : '') + '">' + signedMoney(last.bal) + '</b></div>' +
-      '<div class="small muted" id="tc-cap" style="min-height:18px;margin:4px 0 6px">' + tr('Touche le graphique pour voir un jour.') + '</div>' + o +
+      '<div class="small muted" id="tc-cap" style="min-height:18px;margin:4px 0 6px">' + (HINTS ? tr('Touche le graphique pour voir un jour.') : '') + '</div>' + o +
       '<div class="row small muted" style="gap:14px;margin-top:8px"><span><b style="color:var(--y1)">━</b> ' + tr('Solde') + '</span><span><b class="in">━</b> ' + tr('Entrées') + '</span><span><b class="out">━</b> ' + tr('Dépenses') + '</span></div></div>';
   }
   function chartPoint(i) {
@@ -3012,6 +3031,7 @@
         '<div class="stat"><div class="lbl">' + tr('Reste à payer') + '</div><div class="val">' + fmtN(s.left) + '</div></div>' +
         '<div class="stat"><div class="lbl">' + tr('Prochaine') + '</div><div class="val">' + (s.done ? '✓' : fr(s.next, { day: 'numeric', month: 'short' })) + '</div></div></div>' +
         (s.late ? '<div class="small out" style="margin-top:8px;font-weight:700">' + ic('alert') + ' ' + tr('Mensualité en retard') + '</div>' : '') +
+        (!webNoCt() && l.contact && (l.contact.name || l.contact.phone) ? '<div class="row between loanct"><span class="small">' + ic('user') + ' ' + h(l.contact.name || l.contact.phone) + '</span>' + (l.contact.phone ? '<span class="row" style="gap:6px"><button class="btn dark sm" data-action="loan-msg" data-id="' + l.id + '">' + ic('chat') + ' ' + tr('Message') + '</button>' + (s.done ? '' : '<button class="btn dark sm" data-action="loan-paymm" data-id="' + l.id + '">' + ic('wallet') + ' ' + tr('Payer') + '</button>') + '</span>' : '') + '</div>' : '') +
         (s.done ? '' : '<button class="btn ' + (s.late ? 'primary' : 'dark') + ' sm block" data-action="loan-pay" data-id="' + l.id + '" style="margin-top:12px">✓ ' + tr('J’ai payé la mensualité') + ' (' + money(s.M) + ')</button>') + '</div>';
     });
     o += '<div class="section-title"><h2>' + tr('Simulateurs') + '</h2></div>' +
@@ -3037,6 +3057,7 @@
       '<div class="field"><label>' + tr('Taux annuel (%)') + '</label><input class="input" id="l-r" inputmode="decimal" placeholder="' + tr('Ex. 16') + '" value="' + (l.rate === '' ? '' : l.rate) + '"></div></div>' +
       '<div class="grid2"><div class="field"><label>' + tr('Durée (mois)') + '</label><input class="input" id="l-n" inputmode="numeric" value="' + l.months + '"></div>' +
       '<div class="field"><label>' + tr('1re mensualité le') + '</label><input class="input" type="date" id="l-s" value="' + l.start + '"></div></div>' +
+      contactFieldHtml() +
       '<div class="field"><label>' + tr('Payé depuis le compte') + '</label><select class="input" id="l-acc"><option value="">—</option>' + accounts().map(function (a) {
         return '<option value="' + a.id + '"' + (a.id === l.account ? ' selected' : '') + '>' + h(a.name) + '</option>'; }).join('') + '</select></div>' +
       '<div class="card" id="l-out"></div>' +
@@ -3054,12 +3075,14 @@
       g('#l-p').oninput = function () { fmtInput(this); calc(); };
       g('#l-r').oninput = calc; g('#l-n').oninput = calc;
       calc();
+      mountContactField(g('.ctbox'), function () { return l.contact; }, function (c) { l.contact = c; });
       g('#l-save').onclick = function () {
         var v = read();
         l.name = g('#l-name').value.trim() || tr('Mon prêt');
         if (!v.p) { toast('Indique le montant emprunté'); return; }
         if (!v.n || v.n > 600) { toast('Indique la durée en mois'); return; }
         l.principal = v.p; l.rate = v.r; l.months = v.n; l.start = g('#l-s').value || today(); l.account = g('#l-acc').value;
+        if (!l.contact) l.contact = null;
         DB.put('loans', l);
         closeAllSheets();
         S.moneyMode = 'loans'; setTab('money');
@@ -3184,6 +3207,79 @@
   /* ---------- WHAT'S NEW (shown once after each update) ---------- */
   // Each entry: version, date, new features, fixes, things to do after installing. [fr, en] pairs.
   var CHANGELOG = [
+    { v: '2.0.6', d: '2026-12-14',
+      add: [
+        ['Bouton « Payer » dans la bulle d\'une dépense avec contact, et sur un prêt : choisis MVola, Orange Money ou Airtel Money. L\'appli s\'ouvre si elle est installée, sinon le code USSD (#111*1*2#, #144#, *436#) est tapé pour toi. Le numéro du contact est copié.', '"Pay" button in the bubble of an expense with a contact, and on a loan: choose MVola, Orange Money or Airtel Money. The app opens if it is installed, otherwise the USSD code (#111*1*2#, #144#, *436#) is typed for you. The contact\'s number is copied.'],
+        ['« Demander » aussi dans la fenêtre de catégorie et à côté du contact quand tu modifies une opération.', '"Request" also in the category window and next to the contact when you edit an operation.']
+      ],
+      fix: [
+        ['Portefeuille plus léger : opérations fixes et cours du jour sur une seule ligne chacun.', 'Lighter Wallet: fixed operations and exchange rate on one line each.'],
+        ['Un seul bouton rond (+) dans le Portefeuille ; le « ? » est dans Réglages > Guide ; les petites phrases d\'aide ne s\'affichent que les 5 premières fois.', 'Only one round button (+) in the Wallet; the "?" is in Settings > Guide; the small help lines only show the first 5 times.']
+      ],
+      todo: [],
+      try: [
+        { t: ['Payer un contact', 'Pay a contact'], s: [
+          ['Touche la petite flèche d\'une dépense qui a un contact, puis « Payer ».', 'Tap the small arrow of an expense with a contact, then "Pay".'],
+          ['Choisis ton opérateur : l\'appli s\'ouvre, ou le clavier d\'appel avec le code.', 'Choose your operator: the app opens, or the dialer with the code.'],
+          ['Colle le numéro (il est déjà copié) et valide avec ton code secret chez l\'opérateur.', 'Paste the number (already copied) and confirm with your secret code at the operator.']] }
+      ] },
+    { v: '2.0.5', d: '2026-12-14',
+      add: [
+        ['Portefeuille : ligne « Contact (facultatif) » dans Dépense, Entrée et Prêt. On choisit la personne dans les contacts du téléphone.', 'Wallet: "Contact (optional)" line in Expense, Income and Loan. You pick the person from the phone\'s contacts.'],
+        ['Bulle d\'une opération : bouton « Demander » (dépense) ou « Remercier » (entrée). Il ouvre WhatsApp ou SMS avec un message déjà écrit, que tu peux modifier.', 'Operation bubble: "Request" (expense) or "Thank" (income) button. It opens WhatsApp or SMS with a ready message you can change.'],
+        ['Prêts : le contact s\'affiche sur la carte, avec un bouton « Message » qui rappelle la prochaine mensualité.', 'Loans: the contact shows on the card, with a "Message" button about the next instalment.']
+      ],
+      fix: [
+        ['Notes à côté d\'un PDF ou en écran partagé : les boutons de mise en forme passent à la ligne au lieu d\'être cachés.', 'Notes next to a PDF or in split screen: the formatting buttons wrap to the next line instead of being hidden.']
+      ],
+      todo: [
+        ['Plus tard : ouvrir MVola / Orange Money pour envoyer l\'argent.', 'Later: open MVola / Orange Money to send the money.']
+      ],
+      try: [
+        { t: ['Demander un remboursement', 'Ask to be paid back'], s: [
+          ['Ajoute une dépense, touche « Choisir un contact » et choisis la personne.', 'Add an expense, tap "Choose a contact" and pick the person.'],
+          ['Dans la liste, touche la petite flèche de l\'opération, puis « Demander ».', 'In the list, tap the small arrow of the operation, then "Request".'],
+          ['Choisis WhatsApp : le message est prêt, tu peux le modifier puis l\'envoyer.', 'Choose WhatsApp: the message is ready, you can change it and send it.']] }
+      ] },
+    { v: '2.0.4', d: '2026-12-14',
+      add: [
+        ['Notes : bouton « personne » dans la barre de mise en forme. Il ouvre la liste de contacts du téléphone (celle de ton compte Google) et ajoute une petite carte avec le nom et le numéro.', 'Notes: "person" button in the formatting bar. It opens the phone\'s contact list (your Google account\'s) and adds a small card with the name and number.'],
+        ['Touche la carte : Appeler, WhatsApp, SMS, Copier le numéro ou Retirer la carte. Tsiaro lit seulement le contact que tu choisis.', 'Tap the card: Call, WhatsApp, SMS, Copy number or Remove the card. Tsiaro only reads the contact you pick.']
+      ],
+      fix: [],
+      todo: [],
+      try: [
+        { t: ['Ajouter un contact dans une note', 'Add a contact to a note'], s: [
+          ['Ouvre une note texte et place le curseur où tu veux.', 'Open a text note and put the cursor where you want.'],
+          ['Touche le bouton « personne » (à côté de la case à cocher) et choisis un contact.', 'Tap the "person" button (next to the checkbox) and pick a contact.'],
+          ['Touche la carte, puis WhatsApp : la discussion s\'ouvre.', 'Tap the card, then WhatsApp: the chat opens.']] }
+      ] },
+    { v: '2.0.3', d: '2026-12-14',
+      add: [],
+      fix: [
+        ['Dessin sur téléphone : les 8 outils tiennent sur une seule ligne, donc les couleurs et l\'épaisseur du crayon et de la gomme sont de nouveau visibles.', 'Drawing on phones: the 8 tools fit on one line, so the colours and the pen and eraser size are visible again.']
+      ],
+      todo: [] },
+    { v: '2.0.2', d: '2026-12-14',
+      add: [
+        ['Dessin : nouvel outil Sélection (la boucle). Entoure des traits, des formes ou des textes, puis fais-les glisser pour les déplacer. Une petite bulle propose Dupliquer et Supprimer.', 'Drawing: new Select tool (the loop). Circle strokes, shapes or texts, then drag them to move them. A small bubble offers Duplicate and Delete.'],
+        ['Dessin : forme Triangle. Le bouton des formes ouvre un petit menu : trait droit, carré, rond, triangle.', 'Drawing: Triangle shape. The shapes button opens a small menu: straight line, square, circle, triangle.']
+      ],
+      fix: [
+        ['Dessin : la gomme efface aussi petit à petit les traits droits et les formes (avant, elle les supprimait d\'un coup).', 'Drawing: the eraser now also erases straight lines and shapes bit by bit (before, it deleted them at once).'],
+        ['PDF à côté d\'une note (2 ou 3 parties) : tu peux dézoomer jusqu\'à 30 % avec « − » ou en pinçant, pour voir une page entière. Touche le pourcentage pour revenir à 100 %.', 'PDF next to a note (2 or 3 parts): you can zoom out down to 30 % with "−" or by pinching, to see a whole page. Tap the percentage to go back to 100 %.']
+      ],
+      todo: [],
+      try: [
+        { t: ['Déplacer une partie du dessin', 'Move part of a drawing'], s: [
+          ['Dans un dessin, touche la boucle en bas (à côté du T).', 'In a drawing, tap the loop at the bottom (next to the T).'],
+          ['Entoure ce que tu veux déplacer : un cadre en pointillés apparaît.', 'Circle what you want to move: a dotted frame appears.'],
+          ['Pose le stylet dans le cadre et fais glisser. « Annuler » remet tout en place.', 'Put the stylus inside the frame and drag. "Undo" puts everything back.']] },
+        { t: ['Gommer une ligne droite', 'Erase a straight line'], s: [
+          ['Trace une ligne droite ou un carré, prends la gomme et passe sur un morceau : seul ce morceau disparaît.', 'Draw a straight line or a square, take the eraser and rub one part: only that part disappears.']] },
+        { t: ['Dézoomer le PDF', 'Zoom out the PDF'], s: [
+          ['Ouvre une note, ajoute un PDF avec le bouton livre, puis touche « − » plusieurs fois.', 'Open a note, add a PDF with the book button, then tap "−" several times.']] }
+      ] },
     { v: '2.0.1', d: '2026-12-13',
       add: [
         ['Portefeuille > Mois : petite icône tableau en haut à droite du « Bilan du mois ». Elle ouvre le récap jour par jour : date, entrées en vert, sorties en rouge, solde qui évolue, total.', 'Wallet > Month: small table icon at the top right of "Month summary". It opens the day-by-day recap: date, income in green, expenses in red, running balance, total.'],
@@ -3797,13 +3893,15 @@
       var x = DB.get('transactions', id); if (!x) return;
       var c = catOf(x.cat), tk = x.taskId && DB.get('tasks', x.taskId);
       html = '<h4>' + h(x.label || c.l) + '</h4><div class="pchips">' + '<span class="pchip">' + c.e + ' ' + h(c.l) + '</span>' +
-        (accName(x.account) ? pchip('wallet', accName(x.account)) : '') + (x.time ? pchip('clock', x.time) : '') + '</div>' +
+        (accName(x.account) ? pchip('wallet', accName(x.account)) : '') + (x.time ? pchip('clock', x.time) : '') + (x.contact && (x.contact.name || x.contact.phone) ? pchip('user', x.contact.name || x.contact.phone) : '') + '</div>' +
         pline(tr(x.type === 'in' ? 'Entrée' : 'Dépense') + ' · ' + cap(fr(x.date, { weekday: 'short', day: 'numeric', month: 'short' })), (x.type === 'in' ? '+' : '−') + money(x.amount), x.type === 'in' ? 'in' : 'out') +
         (x.parts && x.parts.length > 1 ? pline(tr('Cumul') + ' : ' + x.parts.map(function (q) { return fmtN(q.a); }).join(' + ')) : '') +
         (tk && !tk.deleted ? pline(tr('Lié à') + ' : ' + h(tk.title)) : '') + noteLine('tx', id) +
-        pacts([['note', ic('pen'), 'Note'], ['cumul', ic('layers'), 'Cumul'], ['edit', ic('edit'), 'Modifier', 1]]);
+        pacts((!webNoCt() && x.contact && x.contact.phone ? [['ask', ic('chat'), x.type === 'in' ? 'Remercier' : 'Demander']].concat(x.type === 'in' ? [] : [['pay', ic('wallet'), 'Payer']]) : []).concat([['note', ic('pen'), 'Note'], ['cumul', ic('layers'), 'Cumul'], ['edit', ic('edit'), 'Modifier', 1]]));
       act = function (a) {
         closePop();
+        if (a === 'ask') { contactMsgMenu(el, x.contact, txMessage(x)); return; }
+        if (a === 'pay') { payMenu(el, x.contact, x.amount); return; }
         if (a === 'note') openItemNote('tx', id, x.label || c.l);
         else if (a === 'edit') openTx(id);
         else if (a === 'cumul') { openTx(id); setTimeout(function () { var i = document.querySelector('#x-add'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 300); }
@@ -4079,6 +4177,135 @@
   }
 
   /* ---------- text note editor ---------- */
+  /* ---------- 2.0.4: contact card in a note (Android's own contact list, only the chosen contact is read) ---------- */
+  // web version (PWA): no contacts, no Payer, no Demander/Remercier (Stéphan, 15 Dec: too complicated on the web)
+  function webNoCt() { return !!(N && N.web); }
+  function canContact() { if (webNoCt()) return false; return !!(N && N.pickContact) || !!(navigator.contacts && navigator.contacts.select); }
+  /** phone number for WhatsApp: digits with the country code (a local Malagasy 03x number gets 261) */
+  function waNumber(t) {
+    var d = String(t || '').replace(/[^\d+]/g, '');
+    if (d.indexOf('+') === 0) return d.slice(1).replace(/\D/g, '');
+    d = d.replace(/\D/g, '');
+    if (d.indexOf('00') === 0) return d.slice(2);
+    if (d.length === 10 && d.charAt(0) === '0') return '261' + d.slice(1);
+    return d;
+  }
+  function contactHtml(c) {
+    return '<span class="nct" contenteditable="false" data-tel="' + h(c.phone || '') + '" data-nm="' + h(c.name || '') + '">' + ic('user') +
+      '<b>' + h(c.name || c.phone || '?') + '</b>' + (c.phone && c.name ? ' <span>' + h(c.phone) + '</span>' : '') + '</span>&nbsp;';
+  }
+  function pickContactInto(body, done) {
+    // remember where the cursor was: the contact list takes the focus away
+    var sel = window.getSelection(), range = sel.rangeCount && body.contains(sel.anchorNode) ? sel.getRangeAt(0).cloneRange() : null;
+    function insert(c) {
+      if (!c || c.error) { if (c && c.error) toast('Impossible de lire ce contact'); return; }
+      if (!c.phone && !c.name) return;
+      body.focus();
+      var s2 = window.getSelection(); s2.removeAllRanges();
+      if (range && body.contains(range.startContainer)) s2.addRange(range); else placeCaretEnd(body);
+      var r = s2.getRangeAt(0); r.deleteContents();
+      var tmp = document.createElement('div'); tmp.innerHTML = contactHtml(c);
+      var after = tmp.lastChild, frag = document.createDocumentFragment();
+      while (tmp.firstChild) frag.appendChild(tmp.firstChild);
+      r.insertNode(frag);
+      // the cursor goes right after the card, so the person can keep writing
+      var r2 = document.createRange(); r2.setStart(after, after.length || 0); r2.collapse(true); s2.removeAllRanges(); s2.addRange(r2);
+      done(); toast('Contact ajouté');
+    }
+    pickContactRaw(insert);
+  }
+  /** Android's contact list (or the browser's on the web): cb({name, phone}) for the one contact chosen */
+  function pickContactRaw(cb) {
+    if (N && N.pickContact) { window.tsiaroContact = function (c) { window.tsiaroContact = null; cb(c); }; N.pickContact(); return; }
+    navigator.contacts.select(['name', 'tel'], { multiple: false }).then(function (r) {
+      var c = r && r[0]; if (!c) return; cb({ name: (c.name || [])[0] || '', phone: (c.tel || [])[0] || '' });
+    }).catch(function () { /* cancelled */ });
+  }
+  /* ---------- 2.0.5: a contact on a money operation or a loan ---------- */
+  function contactFieldHtml() { if (webNoCt()) return ''; return '<div class="field ctf"><label>' + tr('Contact (facultatif)') + '</label><div class="ctbox"></div></div>'; }
+  /** box = .ctbox; get() returns the contact or null; set(c) stores it */
+  function mountContactField(box, get, set, msg) {
+    if (!box) return;
+    function draw() {
+      var c = get();
+      if (c && (c.name || c.phone)) {
+        box.innerHTML = '<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><div class="ctchip">' + ic('user') + '<b>' + h(c.name || c.phone) + '</b>' + (c.name && c.phone ? ' <span>' + h(c.phone) + '</span>' : '') +
+          '<button type="button" class="ctx" aria-label="' + tr('Retirer') + '">' + ic('x') + '</button></div>' +
+          (msg && c.phone ? '<button type="button" class="btn dark sm ctmsg">' + ic('chat') + ' ' + tr(msg.label()) + '</button>' : '') + '</div>';
+      } else if (canContact()) {
+        box.innerHTML = '<button type="button" class="btn dark sm ctpick">' + ic('user') + ' ' + tr('Choisir un contact') + '</button>';
+      } else {
+        box.innerHTML = '<div class="grid2"><input class="input ctn" placeholder="' + tr('Nom') + '" maxlength="60"><input class="input ctp" inputmode="tel" placeholder="' + tr('Numéro') + '" maxlength="24"></div>';
+        var upd = function () { var n2 = box.querySelector('.ctn').value.trim(), p2 = box.querySelector('.ctp').value.trim(); set(n2 || p2 ? { name: n2, phone: p2 } : null); };
+        box.querySelector('.ctn').oninput = upd; box.querySelector('.ctp').oninput = upd;
+      }
+    }
+    box.onclick = function (e) {
+      if (e.target.closest('.ctx')) { set(null); draw(); return; }
+      var mb = e.target.closest('.ctmsg'); if (mb) { contactMsgMenu(mb, get(), msg.text()); return; }
+      if (e.target.closest('.ctpick')) pickContactRaw(function (c) { if (!c || c.error || !(c.name || c.phone)) { if (c && c.error) toast('Impossible de lire ce contact'); return; } set({ name: c.name || '', phone: c.phone || '' }); draw(); });
+    };
+    draw();
+  }
+  function firstName(c) { return String((c && c.name) || '').trim().split(/\s+/)[0] || ''; }
+  function plainMoney(v) { return fmtN(v) + ' ' + cur(); }
+  /** WhatsApp / SMS with a ready message (the person can change it before sending), or a call */
+  function contactMsgMenu(anchor, c, text) {
+    var tel = String(c.phone || '').replace(/[^\d+]/g, '');
+    if (!tel) { toast('Ce contact n’a pas de numéro'); return; }
+    var pm = popMenu(anchor, c.name || c.phone, [['wa', 'chat', 'WhatsApp'], ['sms', 'sms', 'SMS'], ['call', 'phone', 'Appeler']], function (k) {
+      if (k === 'wa') openLink('https://wa.me/' + waNumber(tel) + '?text=' + encodeURIComponent(text));
+      else if (k === 'sms') openLink('sms:' + tel + '?body=' + encodeURIComponent(text));
+      else if (k === 'call') openLink('tel:' + tel);
+    });
+    // opened from a window (category window, form): the menu must show above it
+    if (pm && anchor.closest && anchor.closest('.sheet, .full')) pm.style.zIndex = 400;
+  }
+  /* ---------- 2.0.6: pay with mobile money. Codes checked 14 Dec 2026 on mvola.mg, orange.mg and Airtel Madagascar.
+     The app opens if it is installed, otherwise the USSD code is typed in the phone's dialer. The secret code is
+     always typed with the operator, never in Tsiaro. ---------- */
+  var PAYS = [
+    { k: 'mvola', n: 'MVola', ussd: '#111*1*2#', pkg: 'mg.telma.mvolaapp', pre: ['34', '38'] },
+    { k: 'orange', n: 'Orange Money', ussd: '#144#', pkg: 'com.orange.myorange.omg', pre: ['32', '37'] },
+    { k: 'airtel', n: 'Airtel Money', ussd: '*436#', pkg: 'com.airtel.africa.selfcare', pre: ['33'] }
+  ];
+  /** local Malagasy number 03x xx xxx xx, as the operators' menus expect it */
+  function localNumber(tel) { var d = waNumber(tel); if (d.indexOf('261') === 0 && d.length === 12) return '0' + d.slice(3); return String(tel || '').replace(/[^\d+]/g, ''); }
+  function copyText(t) { if (N && N.copyText) { N.copyText(t); return; } try { navigator.clipboard.writeText(t); } catch (e) { /* none */ } }
+  function payMenu(anchor, c, amount) {
+    if (!c || !c.phone) { toast('Ce contact n’a pas de numéro'); return; }
+    var num = localNumber(c.phone), pre = num.slice(1, 3);
+    // the contact's own operator first (034/038 = MVola, 032/037 = Orange, 033 = Airtel)
+    var list = PAYS.slice().sort(function (a, b) { return (b.pre.indexOf(pre) >= 0) - (a.pre.indexOf(pre) >= 0); });
+    var pm = popMenu(anchor, tr('Payer') + ' ' + (amount ? plainMoney(amount) + ' ' : '') + '· ' + num, list.map(function (o) {
+      var app = !!(N && N.hasApp && N.hasApp(o.pkg));
+      return [o.k, 'wallet', o.n + (app ? ' · ' + tr('appli') : ' · ' + o.ussd)];
+    }), function (k) {
+      var o = PAYS.filter(function (x) { return x.k === k; })[0]; if (!o) return;
+      copyText(num);
+      if (N && N.hasApp && N.hasApp(o.pkg) && N.openApp(o.pkg)) toast(tr('Numéro copié') + ' : ' + num + (amount ? ' · ' + plainMoney(amount) : ''));
+      else { openLink('tel:' + o.ussd); toast(tr('Numéro copié') + ' : ' + num + ' · ' + tr('suis le menu') + ' ' + o.n); }
+    });
+    if (pm && anchor.closest && anchor.closest('.sheet, .full')) pm.style.zIndex = 400;
+  }
+  function txMessage(x) {
+    var c = catOf(x.cat), what = (x.label || c.l) + ', ' + fr(x.date, { day: 'numeric', month: 'short' }), hi = tr('Bonjour') + (firstName(x.contact) ? ' ' + firstName(x.contact) : '') + ', ';
+    return x.type === 'in' ? hi + tr('bien reçu') + ' ' + plainMoney(x.amount) + ' (' + what + '). ' + tr('Merci !')
+      : hi + tr('petit rappel pour les') + ' ' + plainMoney(x.amount) + ' (' + what + '). ' + tr('Merci !');
+  }
+  function openLink(url) { if (N && N.openLink && N.openLink(url)) return; window.open(url, '_blank'); }
+  function contactMenu(ct, changed) {
+    var tel = ct.getAttribute('data-tel') || '', nm = ct.getAttribute('data-nm') || tel, items = [];
+    if (tel) items.push(['call', 'phone', 'Appeler'], ['wa', 'chat', 'WhatsApp'], ['sms', 'sms', 'SMS'], ['copy', 'copy', 'Copier le numéro']);
+    items.push(['rm', 'trash', 'Retirer la carte', 'del']);
+    popMenu(ct, nm, items, function (k) {
+      if (k === 'call') openLink('tel:' + tel.replace(/[^\d+]/g, ''));
+      else if (k === 'wa') openLink('https://wa.me/' + waNumber(tel));
+      else if (k === 'sms') openLink('sms:' + tel.replace(/[^\d+]/g, ''));
+      else if (k === 'copy') { try { navigator.clipboard.writeText(tel); toast('Numéro copié'); } catch (e) { toast(tel); } }
+      else if (k === 'rm') { ct.remove(); changed(); }
+    });
+  }
   function openTextNote(id) {
     var n = DB.get('notes', id); if (!n) return;
     var html = '<div class="ebar">' +
@@ -4088,6 +4315,7 @@
       '<select id="ne-font">' + NFONTS.map(function (f) { return '<option value="' + f[0] + '"' + (n.font === f[0] ? ' selected' : '') + '>Aa ' + tr(f[1]) + '</option>'; }).join('') + '</select>' +
       '<button data-na="smaller" aria-label="−">A−</button><b class="sz" id="ne-size">' + (n.size || 16) + '</b><button data-na="bigger" aria-label="+">A+</button>' +
       '<button data-na="bold" aria-label="B"><b>B</b></button><button data-na="strike" aria-label="S"><s>S</s></button><button data-na="bul" aria-label="•">' + ic('list') + '</button><button data-na="check" aria-label="☐">' + ic('checksq') + '</button>' +
+      (canContact() ? '<button data-na="contact" aria-label="' + tr('Ajouter un contact') + '">' + ic('user') + '</button>' : '') +
       '<span class="hls">' + HL.map(function (c) { return '<button data-na="hl" data-c="' + c[0] + '" style="background:' + c[0] + '" aria-label="' + c[1] + '"></button>'; }).join('') +
       '<button data-na="hl" data-c="transparent" class="none" aria-label="—">' + ic('x') + '</button></span>' +
       '<select id="ne-bg">' + NBGS.map(function (b) { return '<option value="' + b[0] + '"' + (n.bg === b[0] ? ' selected' : '') + '>' + tr(b[1]) + '</option>'; }).join('') + '</select></div>' +
@@ -4140,6 +4368,7 @@
       el.querySelector('#ne-font').onchange = function () { n.font = this.value; body.className = body.className.replace(/nf-\w+/, 'nf-' + n.font); save(); };
       el.querySelector('#ne-bg').onchange = function () { n.bg = this.value; body.className = body.className.replace(/bg-\w+/, 'bg-' + n.bg); save(); };
       body.addEventListener('click', function (e) {
+        var ct = e.target.closest('.nct'); if (ct) { contactMenu(ct, function () { save(); }); return; }
         var bx = e.target.closest('.nbox'); if (!bx) return;
         bx.classList.toggle('on'); bx.parentNode.classList.toggle('done', bx.classList.contains('on')); save();
       });
@@ -4151,6 +4380,7 @@
         if (a === 'del') { if (!confirm(tr('Supprimer cette note ?'))) return; clearTimeout(timer); timer = null; DB.remove('notes', n.id); n = null; closeSheet(); toast('Note supprimée'); return; }
         if (a === 'word') { save(); exportNoteDocx(DB.get('notes', n.id)); return; }
         if (a === 'doc') { docMenu(el); return; }
+        if (a === 'contact') { pickContactInto(body, save); return; }
         var sel = window.getSelection(), inBody = sel.rangeCount && body.contains(sel.anchorNode);
         if (a === 'bold') { if (!inBody) body.focus(); document.execCommand('bold'); }
         else if (a === 'strike') { if (!inBody) body.focus(); document.execCommand('strikeThrough'); }
@@ -4298,14 +4528,16 @@
     var strokes = (n.strokes || []).slice(), view = Object.assign({ x: 0, y: 0, z: 1 }, n.view || {});
     var dark = document.documentElement.getAttribute('data-theme') !== 'day';
     var PAL = [dark ? '#DCE4E0' : '#1F3532', dark ? '#FFFFFF' : '#5C7D74', '#A9C9BB', '#E0A090', '#F6E7A6', '#BFE3CC', '#F3C9D6', '#C9DDF2'];
+    var SHAPE_IC = { line: 'shapeline', rect: 'shaperect', circle: 'shapecircle', tri: 'shapetri' };
     var tool = 'pen', shape = 'line', color = PAL[0], width = 3, undo = [], redo = [], timer = null;
-    var TOOLS = [['pen', 'pen', 'Stylo'], ['marker', 'marker', 'Feutre'], ['hl', 'highlighter', 'Surligneur'], ['eraser', 'eraser', 'Gomme'], ['shape', 'shapeline', 'Formes'], ['text', 'type', 'Texte'], ['hand', 'hand', 'Déplacer']];
+    var TOOLS = [['pen', 'pen', 'Stylo'], ['marker', 'marker', 'Feutre'], ['hl', 'highlighter', 'Surligneur'], ['eraser', 'eraser', 'Gomme'], ['shape', 'shapeline', 'Formes'], ['text', 'type', 'Texte'], ['sel', 'lasso', 'Sélection'], ['hand', 'hand', 'Déplacer']];
     var html = '<div class="ebar">' +
       '<input class="ttl" id="dr-title" placeholder="' + tr('Titre') + '" value="' + h(n.title || '') + '" maxlength="80">' +
       '<button class="r" data-na="undo">' + ic('undo') + '</button><button class="r" data-na="redo">' + ic('redo') + '</button>' +
       '<button class="r" data-na="png">' + ic('image') + '</button><button class="r" data-na="del">' + ic('trash') + '</button><button class="r xb" data-na="close" aria-label="' + tr('Fermer') + '">' + ic('x') + '</button></div>' +
       '<div class="dwrap"><canvas id="dc"></canvas><button class="zoom" data-na="bg" id="dbg">' + ic('grid') + ' <span>' + tr(NBGS.filter(function (b) { return b[0] === (n.bg || 'grid'); })[0][1]) + '</span></button>' +
       '<button class="zoom zr" data-na="zoom" id="dz">100 %</button>' +
+      '<div class="dselbar hidden" id="dsel"><button data-na="seldup">' + ic('copy') + '<span>' + tr('Dupliquer') + '</span></button><button data-na="seldel">' + ic('trash') + '<span>' + tr('Supprimer') + '</span></button></div>' +
       '<div class="pal" id="dpal"><div class="cs">' + PAL.map(function (c, i) { return '<button class="c' + (i ? '' : ' on') + '" data-na="col" data-c="' + c + '" style="background:' + c + '"></button>'; }).join('') +
       '<button class="c cw" data-na="wheel" aria-label="+" style="background:conic-gradient(#F4A3A3,#F6E7A6,#B5E0B8,#A9D3F0,#D7B5E8,#F4A3A3)"></button></div>' +
       '<div class="wheel hidden" id="dwh"><canvas id="dwc" width="340" height="340"></canvas><div class="wl"><span id="dwp"></span><span>' + tr('Clarté') + '</span><input type="range" id="dwl" min="55" max="88" value="72"></div></div>' +
@@ -4335,6 +4567,7 @@
       c.beginPath();
       if (s.t === 'line') { c.moveTo(s.a[0], s.a[1]); c.lineTo(s.a[2], s.a[3]); }
       else if (s.t === 'rect') { c.rect(Math.min(s.a[0], s.a[2]), Math.min(s.a[1], s.a[3]), Math.abs(s.a[2] - s.a[0]), Math.abs(s.a[3] - s.a[1])); }
+      else if (s.t === 'tri') { var tp = triPts(s.a); c.moveTo(tp[0], tp[1]); c.lineTo(tp[2], tp[3]); c.lineTo(tp[4], tp[5]); c.closePath(); }
       else if (s.t === 'circle') { var cx2 = (s.a[0] + s.a[2]) / 2, cy2 = (s.a[1] + s.a[3]) / 2; c.ellipse(cx2, cy2, Math.abs(s.a[2] - s.a[0]) / 2 || .1, Math.abs(s.a[3] - s.a[1]) / 2 || .1, 0, 0, 6.3); }
       else { var p = s.p; c.moveTo(p[0], p[1]); if (p.length === 2) c.lineTo(p[0] + .01, p[1]); for (var i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); }
       c.stroke(); c.restore();
@@ -4347,6 +4580,7 @@
       drawBg(ctx, view.x, view.y, view.x + w, view.y + hh, view.z);
       strokes.forEach(function (s) { paint(ctx, s); });
       if (live) paint(ctx, live);
+      drawSel();
       if (ecur) { ctx.save(); ctx.lineWidth = 1.5 / view.z; ctx.strokeStyle = dark ? 'rgba(220,228,224,.9)' : 'rgba(31,53,50,.8)'; ctx.fillStyle = dark ? 'rgba(220,228,224,.12)' : 'rgba(31,53,50,.08)'; ctx.beginPath(); ctx.arc(ecur[0], ecur[1], erRad(), 0, 6.3); ctx.fill(); ctx.stroke(); ctx.restore(); }
       el.querySelector('#dz').textContent = Math.round(view.z * 100) + ' %';
     }
@@ -4375,9 +4609,110 @@
     function hit(s, x, y, rad) {
       var near = function (ax, ay, bx, by) { var dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0; var px = ax + t * dx - x, py = ay + t * dy - y; return px * px + py * py <= rad * rad; };
       if (s.t === 'text') return x >= s.x - rad && y >= s.y - rad && x <= s.x + s.s * 0.6 * String(s.text).length + rad && y <= s.y + s.s * 1.3 + rad;
+      if (s.a && (s.t === 'tri' || s.t === 'circle')) { var pp = polyOf(s); for (var j = 0; j + 3 < pp.length; j += 2) if (near(pp[j], pp[j + 1], pp[j + 2], pp[j + 3])) return true; return false; }
       if (s.a) { var a = s.a; if (s.t === 'line') return near(a[0], a[1], a[2], a[3]); return near(a[0], a[1], a[2], a[1]) || near(a[2], a[1], a[2], a[3]) || near(a[2], a[3], a[0], a[3]) || near(a[0], a[3], a[0], a[1]); }
       for (var i = 0; i + 3 < s.p.length; i += 2) if (near(s.p[i], s.p[i + 1], s.p[i + 2], s.p[i + 3])) return true;
       return s.p.length === 2 && near(s.p[0], s.p[1], s.p[0], s.p[1]);
+    }
+    /* ---- 2.0.2: triangle, shapes as points, lasso selection ---- */
+    function triPts(a) { return [(a[0] + a[2]) / 2, Math.min(a[1], a[3]), Math.max(a[0], a[2]), Math.max(a[1], a[3]), Math.min(a[0], a[2]), Math.max(a[1], a[3])]; }
+    /** the outline of a shape as a list of points (closed shapes end where they start) */
+    function polyOf(s) {
+      var a = s.a;
+      if (s.t === 'line') return [a[0], a[1], a[2], a[3]];
+      if (s.t === 'rect') return [a[0], a[1], a[2], a[1], a[2], a[3], a[0], a[3], a[0], a[1]];
+      if (s.t === 'tri') { var t = triPts(a); return t.concat([t[0], t[1]]); }
+      var cx = (a[0] + a[2]) / 2, cy = (a[1] + a[3]) / 2, rx = Math.abs(a[2] - a[0]) / 2, ry = Math.abs(a[3] - a[1]) / 2, o = [];
+      for (var i = 0; i <= 72; i++) o.push(cx + rx * Math.cos(i / 72 * 6.2832), cy + ry * Math.sin(i / 72 * 6.2832));
+      return o;
+    }
+    function densify(p, step) {
+      var o = [p[0], p[1]];
+      for (var i = 2; i < p.length; i += 2) {
+        var ax = p[i - 2], ay = p[i - 1], bx = p[i], by = p[i + 1], n2 = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step));
+        for (var k = 1; k <= n2; k++) o.push(Math.round((ax + (bx - ax) * k / n2) * 10) / 10, Math.round((ay + (by - ay) * k / n2) * 10) / 10);
+      }
+      return o;
+    }
+    function bounds(s) {
+      if (s.t === 'text') { var ls = String(s.text).split('\n'); return [s.x, s.y, s.x + s.s * 0.62 * Math.max.apply(null, ls.map(function (l) { return l.length; })), s.y + s.s * 1.3 * ls.length]; }
+      var p = s.a ? [s.a[0], s.a[1], s.a[2], s.a[3]] : s.p, b = [Infinity, Infinity, -Infinity, -Infinity];
+      for (var i = 0; i < p.length; i += 2) { b[0] = Math.min(b[0], p[i]); b[1] = Math.min(b[1], p[i + 1]); b[2] = Math.max(b[2], p[i]); b[3] = Math.max(b[3], p[i + 1]); }
+      var m = s.t === 'text' ? 0 : (s.t === 'hl' ? s.w * 5 : s.t === 'marker' ? s.w * 2.4 : s.w) / 2;
+      return [b[0] - m, b[1] - m, b[2] + m, b[3] + m];
+    }
+    function inPoly(x, y, poly) {
+      var inside = false;
+      for (var i = 0, j = poly.length - 2; i < poly.length; j = i, i += 2) {
+        var xi = poly[i], yi = poly[i + 1], xj = poly[j], yj = poly[j + 1];
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+    /** a stroke is caught by the lasso when its centre, or at least half of its points, is inside the loop */
+    function caught(s, poly) {
+      var b = bounds(s);
+      if (inPoly((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, poly)) return true;
+      var p = s.a ? polyOf(s) : s.p; if (!p) return false;
+      var n2 = 0; for (var i = 0; i < p.length; i += 2) if (inPoly(p[i], p[i + 1], poly)) n2++;
+      return n2 * 2 >= p.length / 2;
+    }
+    function moveStroke(s, dx, dy) {
+      var o = clone(s);
+      if (o.t === 'text') { o.x = Math.round((o.x + dx) * 10) / 10; o.y = Math.round((o.y + dy) * 10) / 10; }
+      else if (o.a) { o.a = [o.a[0] + dx, o.a[1] + dy, o.a[2] + dx, o.a[3] + dy].map(function (v) { return Math.round(v * 10) / 10; }); }
+      else o.p = o.p.map(function (v, i) { return Math.round((v + (i % 2 ? dy : dx)) * 10) / 10; });
+      return o;
+    }
+    var sel = null, lasso = null, sdrag = null;
+    function selBox() {
+      if (!sel) return null;
+      var b = [Infinity, Infinity, -Infinity, -Infinity];
+      sel.forEach(function (i) { var q = bounds(strokes[i]); b = [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[2]), Math.max(b[3], q[3])]; });
+      var pad = 8 / view.z; return [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad];
+    }
+    function clearSel() { sel = null; lasso = null; sdrag = null; var bar = el && el.querySelector('#dsel'); if (bar) bar.classList.add('hidden'); }
+    function drawSel() {
+      var bar = el.querySelector('#dsel');
+      ctx.save(); ctx.lineWidth = 1.5 / view.z; ctx.setLineDash([6 / view.z, 5 / view.z]); ctx.strokeStyle = dark ? 'rgba(169,201,187,.95)' : 'rgba(63,110,98,.95)';
+      if (lasso && lasso.length > 2) { ctx.beginPath(); ctx.moveTo(lasso[0], lasso[1]); for (var i = 2; i < lasso.length; i += 2) ctx.lineTo(lasso[i], lasso[i + 1]); ctx.closePath(); ctx.fillStyle = dark ? 'rgba(169,201,187,.08)' : 'rgba(63,110,98,.06)'; ctx.fill(); ctx.stroke(); }
+      var b = selBox();
+      if (b) { ctx.strokeRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); }
+      ctx.restore();
+      if (!b || sdrag) { bar.classList.add('hidden'); return; }
+      var kx = cv.clientWidth || 1, top = (b[1] - view.y) * view.z - 54, left = ((b[0] + b[2]) / 2 - view.x) * view.z;
+      if (top < 6) top = (b[3] - view.y) * view.z + 8;
+      bar.classList.remove('hidden');
+      bar.style.left = Math.max(6, Math.min(kx - bar.offsetWidth - 6, left - bar.offsetWidth / 2)) + 'px';
+      bar.style.top = Math.max(6, Math.min((cv.clientHeight || 400) - 50, top)) + 'px';
+    }
+    function selDown(w) {
+      var b = selBox();
+      if (b && w[0] >= b[0] && w[0] <= b[2] && w[1] >= b[1] && w[1] <= b[3]) {
+        sdrag = { x: w[0], y: w[1], orig: sel.map(function (i) { return strokes[i]; }), moved: false };
+        return;
+      }
+      sel = null; lasso = [w[0], w[1]]; draw();
+    }
+    function selMove(w) {
+      if (sdrag) {
+        var dx = w[0] - sdrag.x, dy = w[1] - sdrag.y;
+        if (!sdrag.moved) { if (Math.hypot(dx, dy) * view.z < 3) return; snap(); sdrag.moved = true; }
+        sel.forEach(function (i, k) { strokes[i] = moveStroke(sdrag.orig[k], dx, dy); });
+        draw(); return;
+      }
+      if (lasso) { var lx = lasso[lasso.length - 2], ly = lasso[lasso.length - 1]; if (Math.hypot(w[0] - lx, w[1] - ly) * view.z >= 3) { lasso.push(w[0], w[1]); draw(); } }
+    }
+    function selUp() {
+      if (sdrag) { var mv = sdrag.moved; sdrag = null; draw(); if (mv) later(); return; }
+      if (lasso) {
+        var poly = lasso; lasso = null;
+        var found = [];
+        if (poly.length >= 6) strokes.forEach(function (s, i) { if (caught(s, poly)) found.push(i); });
+        sel = found.length ? found : null;
+        if (poly.length >= 6 && !found.length) toast('Rien à sélectionner ici');
+        draw();
+      }
     }
     var pts = {}, live = null, pinch = null, panStart = null, erased = false, ecur = null, penSeen = false, penId = null;
     function erRad() { return Math.max(6, width * 2.2) / view.z; }
@@ -4391,7 +4726,8 @@
       pts[e.pointerId] = [e.clientX, e.clientY];
       var ids = Object.keys(pts);
       if (ids.length === 2 && penId === null) {
-        live = null; cache = null; panStart = null; ecur = null; var a = pts[ids[0]], b = pts[ids[1]];
+        live = null; cache = null; panStart = null; ecur = null; lasso = null; if (sdrag) { sdrag.orig.forEach(function (o, k) { strokes[sel[k]] = o; }); sdrag = null; }
+        var a = pts[ids[0]], b = pts[ids[1]];
         pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z: view.z, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2, vx: view.x, vy: view.y };
         draw(); return;
       }
@@ -4400,6 +4736,7 @@
       if (finger || tool === 'hand') { panStart = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; return; }
       if (e.pointerType === 'pen') penId = e.pointerId;
       if (tool === 'text') { addText(w, e); return; }
+      if (tool === 'sel') { selDown(w); return; }
       if (tool === 'eraser') { erased = false; ecur = w; erase(w); draw(); return; }
       var r1 = function (v) { return Math.round(v * 10) / 10; };
       live = null; startCache();
@@ -4413,7 +4750,9 @@
       strokes.forEach(function (s) {
         if (!hit(s, w[0], w[1], rad)) { next.push(s); return; }
         changed = true;
-        if (!s.p) return;
+        if (s.t === 'text') return;
+        // 2.0.2: a straight line or a shape is turned into a line of points, so it is erased bit by bit too
+        if (s.a) s = { t: 'pen', c: s.c, w: s.w, p: densify(polyOf(s), Math.max(1, rad / 3)) };
         var seg = [], p = s.p;
         var push = function () { if (seg.length >= 4 || (seg.length === 2 && p.length === 2)) next.push(Object.assign({}, s, { p: seg })); seg = []; };
         for (var i = 0; i < p.length; i += 2) {
@@ -4451,6 +4790,7 @@
       var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
       if (!evs.length) evs = [e];
       if (tool === 'eraser') { evs.forEach(function (ev) { var w2 = world(ev); ecur = w2; erase(w2); }); draw(); return; }
+      if (tool === 'sel') { selMove(world(e)); return; }
       if (!live) return;
       evs.forEach(function (ev) {
         var w = world(ev);
@@ -4466,6 +4806,7 @@
       if (pinch) { if (!Object.keys(pts).length) { pinch = null; later(); } return; }
       if (panStart) { if (!Object.keys(pts).length) { panStart = null; later(); } return; }
       if (tool === 'eraser') { ecur = e.pointerType === 'pen' ? ecur : null; draw(); return; }
+      if (tool === 'sel') { selUp(); return; }
       if (live) { snap(); strokes.push(live); live = null; cache = null; draw(); later(); }
     }
     function addText(w, e) {
@@ -4559,17 +4900,24 @@
         var a = b.getAttribute('data-na');
         if (a === 'close') askClose();
         else if (a === 'del') { if (!confirm(tr('Supprimer ce dessin ?'))) return; clearTimeout(timer); timer = null; DB.remove('notes', n.id); n = null; closeSheet(); toast('Dessin supprimé'); }
-        else if (a === 'undo') { if (!undo.length) return; redo.push(JSON.stringify(strokes)); strokes = JSON.parse(undo.pop()); draw(); later(); }
-        else if (a === 'redo') { if (!redo.length) return; undo.push(JSON.stringify(strokes)); strokes = JSON.parse(redo.pop()); draw(); later(); }
+        else if (a === 'seldel') { if (!sel) return; snap(); var gone = sel.slice(); strokes = strokes.filter(function (x, i) { return gone.indexOf(i) < 0; }); clearSel(); draw(); later(); toast('Sélection supprimée'); }
+        else if (a === 'seldup') { if (!sel) return; snap(); var off = 24 / view.z, start = strokes.length; sel.forEach(function (i) { strokes.push(moveStroke(strokes[i], off, off)); }); sel = sel.map(function (x, k) { return start + k; }); draw(); later(); }
+        else if (a === 'undo') { clearSel(); if (!undo.length) return; redo.push(JSON.stringify(strokes)); strokes = JSON.parse(undo.pop()); draw(); later(); }
+        else if (a === 'redo') { clearSel(); if (!redo.length) return; undo.push(JSON.stringify(strokes)); strokes = JSON.parse(redo.pop()); draw(); later(); }
         else if (a === 'col') { color = b.getAttribute('data-c'); el.querySelectorAll('#dpal .c').forEach(function (c) { c.classList.toggle('on', c === b); }); el.querySelector('#dwh').classList.add('hidden'); }
         else if (a === 'wheel') { var wv = el.querySelector('#dwh'); wv.classList.toggle('hidden'); if (!wv.classList.contains('hidden')) drawWheel(); }
         else if (a === 'tool') {
           var t = b.getAttribute('data-t');
-          if (t === 'shape' && tool === 'shape') { shape = { line: 'rect', rect: 'circle', circle: 'line' }[shape]; toast({ line: 'Trait droit', rect: 'Rectangle', circle: 'Rond' }[shape]); }
+          // 2.0.2: the shape button opens a small menu: line, square, circle, triangle
+          if (t === 'shape') {
+            popMenu(b, '', [['line', 'shapeline', 'Trait droit'], ['rect', 'shaperect', 'Carré'], ['circle', 'shapecircle', 'Rond'], ['tri', 'shapetri', 'Triangle']], function (k) {
+              if (!SHAPE_IC[k]) return; shape = k; b.innerHTML = ic(SHAPE_IC[k]);
+            });
+          }
+          if (t !== 'sel') { clearSel(); draw(); }
           tool = t;
-          b.innerHTML = t === 'shape' ? ic({ line: 'shapeline', rect: 'shaperect', circle: 'shapecircle' }[shape]) : b.innerHTML;
           el.querySelectorAll('.tools button').forEach(function (x) { x.classList.toggle('on', x === b); });
-          el.querySelector('#dpal').classList.toggle('hidden', t === 'hand');
+          el.querySelector('#dpal').classList.toggle('hidden', t === 'hand' || t === 'sel');
           el.querySelector('#dpal .cs').classList.toggle('hidden', t === 'eraser');
           if (t !== 'eraser') { ecur = null; draw(); }
         }
@@ -4885,7 +5233,7 @@
       pump();
     }
     function setZ(nz, cx, cy) {
-      nz = Math.min(5, Math.max(1, nz));
+      nz = Math.min(5, Math.max(0.3, nz));   // 2.0.2: down to 30 % to see whole pages in a small pane
       var r = pv.getBoundingClientRect(); cx = cx === undefined ? r.width / 2 : cx - r.left; cy = cy === undefined ? r.height / 2 : cy - r.top;
       var fx = (pv.scrollLeft + cx) / z, fy = (pv.scrollTop + cy) / z;
       z = nz; pin.style.width = (z * 100) + '%';
@@ -5417,6 +5765,8 @@
   pullPomo();
   pullPostits();
   fixedRun();
+  // 2.0.6: the small "touch here" help lines only show for the first 5 starts
+  (function () { var o = (DB.settings().opens || 0) + 1; if (o <= 6) DB.setSettings({ opens: o }); HINTS = o <= 5; })();
   render();
   syncAlarms();
   pushMoneySummary();
